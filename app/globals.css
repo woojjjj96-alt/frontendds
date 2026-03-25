@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(10, 132, 255, 0.2);
+    color: inherit;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid #0A84FF;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Apple-style card */
+  .card {
+    @apply bg-surface rounded-lg shadow-card;
+    transition: box-shadow 0.25s cubic-bezier(0.25, 0.1, 0.25, 1),
+                transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .card-interactive:hover {
+    @apply shadow-card-hover;
+    transform: translateY(-1px);
+  }
+
+  .card-interactive:active {
+    transform: translateY(0) scale(0.995);
+  }
+
+  /* Glass effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Status badges */
+  .badge-safe {
+    @apply bg-status-safe-bg text-status-safe;
+  }
+
+  .badge-caution {
+    @apply bg-status-caution-bg text-status-caution;
+  }
+
+  .badge-danger {
+    @apply bg-status-danger-bg text-status-danger;
+  }
+
+  /* Pill button */
+  .btn-primary {
+    @apply bg-accent text-white font-semibold rounded-xl px-2.5 py-1;
+    transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .btn-primary:hover {
+    @apply bg-accent-dark;
+    transform: scale(1.02);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-surface-tertiary text-text-primary font-medium rounded-xl px-2.5 py-1;
+    transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .btn-secondary:hover {
+    @apply bg-separator;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Number tabular figures for data-heavy displays */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
